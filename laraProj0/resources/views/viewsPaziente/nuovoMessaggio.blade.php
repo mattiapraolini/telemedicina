@@ -1,0 +1,62 @@
+@extends('layouts.paziente')
+
+@section('title', 'Messaggi')
+
+
+@section('scripts')
+@parent
+<script src="{{ asset('js/functions.js') }}" ></script>
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+<script>
+    disableButtonsWithRadio();
+    dataCurrent();
+</script>
+@endsection
+
+@section('content')
+<div class="static">
+    <ul class="breadcrumb">
+        <li><a href="{{ route('paziente') }}">Home paziente</a></li>
+        <li><a href="{{ route('paz_messaggi') }}">Messaggi</a></li>
+        <li>Invia Messaggio</li>
+    </ul>
+    <h1>Paziente - Invia Messaggio</h1>
+    <div class="static-user-container">
+    {{ html()->form('POST')->route('paz_validateNuovoMessaggio')->class(['view-invio-messaggi'])->open() }}
+    @csrf
+    <div class="view-messaggi">
+        <div class="input-form">
+            {{ html()->label('Oggetto: ', 'oggetto')->class(['label-input']) }}
+            {{ html()->text('oggetto')->class(['text-input'])->id('oggetto') }}
+            @if ($errors->first('oggetto'))
+            <ul class="errors">
+                @foreach ($errors->get('oggetto') as $message)
+                <li>{{ $message }}</li>
+                @endforeach
+            </ul>
+            @endif
+        </div>
+        <div class="input-form">
+            {{ html()->label('Corpo del messaggio: ', 'corpo')->class(['label-input']) }}
+            {{ html()->textarea('corpo')->class(['text-input'])->id('corpo') }}
+            @if ($errors->first('corpo'))
+            <ul class="errors">
+                @foreach ($errors->get('corpo') as $message)
+                <li>{{ $message }}</li>
+                @endforeach
+            </ul>
+            @endif
+        </div>
+        <div class="input-form">
+            <input type="hidden" id="orario" name="orario">        
+        </div>
+        <input type="submit" id="invia_messaggio btn" value="Invia">
+        <input type="reset" id="annulla" value="Svuota i campi">
+    </div>
+    {{ html()->form()->close() }}
+    {{ html()->form('GET')->route('paz_messaggi')->open() }}
+        <input type="submit" value="Indietro"></input>
+    {{ html()->form()->close() }}
+</div>
+@endsection

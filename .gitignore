@@ -1,0 +1,22 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+**/.vscode/
+**/.idea/
+
+# Laravel / PHP
+laraProj0/vendor/
+laraProj0/node_modules/
+laraProj0/.env
+laraProj0/.env.*
+!laraProj0/.env.example
+laraProj0/.phpunit.result.cache
+laraProj0/public/build/
+laraProj0/public/hot
+laraProj0/public/storage
+laraProj0/storage/*.key
+laraProj0/storage/framework/cache/data/*
+laraProj0/storage/framework/sessions/*
+laraProj0/storage/framework/views/*
+laraProj0/storage/logs/*.log
